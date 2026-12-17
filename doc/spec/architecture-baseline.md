@@ -191,6 +191,12 @@ external agent no longer exists at execution time, the run falls back to the
 default agent and persists a fallback diagnostic. Automation runs are
 backend-owned and do not require a browser connection.
 
+The execution service updates the run record and job timestamp during
+finalization. For prompt jobs with a session, it also synchronizes completion
+memory and attempts session runtime cleanup. Cleanup errors are logged. The
+run record is returned after finalization, so an exception raised while
+recording failure metadata can still reach the caller.
+
 ## Skill Runtime
 Skills are markdown-based domain extensions. SkillLoader discovers and catalogs
 skills from package-native, global, pack, selected-agent, and workspace sources.

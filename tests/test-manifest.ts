@@ -95,6 +95,7 @@ const UNIT_TEST_FILES = [
   'tests/unit/session-controller-runtime-events.test.ts',
   'tests/unit/session-controller-view-state.test.ts',
   'tests/unit/send-file-to-user-tool.test.ts',
+  'tests/unit/session-fork.test.ts',
   'tests/unit/session-share-service.test.ts',
   'tests/unit/share-copy-feedback.test.ts',
   'tests/unit/session-llm-popover-position.test.ts',

@@ -1,0 +1,17 @@
+# Scripted clients replace transport. Never use a real endpoint here.
+llmProfiles:
+  defaultProfileId: scripted
+  profiles:
+    - id: scripted
+      name: Scripted test client
+      provider: anthropic
+      apiBase: https://scripted.invalid
+      apiKey: ""
+      defaultModel: scripted-model
+      maxOutputTokens: 32768
+      enabled: true
+tools:
+  enableShell: false
+  enableWeb: false
+mcp:
+  enabled: false

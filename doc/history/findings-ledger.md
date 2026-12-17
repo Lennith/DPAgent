@@ -7,6 +7,12 @@ specification source. When a historical record conflicts with a current
 `doc/prd/`, `doc/spec/`, or `doc/playbook/` document, the current document
 governs.
 
+## 2026-12-17 — Automation failure reporting
+
+Returning from the finalization block hid exceptions raised while recording
+a failed run. The service now returns after finalization. It still stores the
+failed run and cleans up the session before propagating a reporting exception.
+
 ## 2026-12-17 — Consistent profile text across operating systems
 
 Windows checkouts could add carriage returns to the instructions passed to the
