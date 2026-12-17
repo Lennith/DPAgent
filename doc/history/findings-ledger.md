@@ -7,6 +7,12 @@ specification source. When a historical record conflicts with a current
 `doc/prd/`, `doc/spec/`, or `doc/playbook/` document, the current document
 governs.
 
+## 2026-12-17 — Consistent profile text across operating systems
+
+Windows checkouts could add carriage returns to the instructions passed to the
+model. Global, bundled, and workspace profile loaders now convert CRLF and bare
+CR to LF in memory. Files on disk are unchanged.
+
 ## Required Fields
 
 Each record must include:

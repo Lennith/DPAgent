@@ -14,6 +14,7 @@ The runtime contract stays unchanged:
 - Optional profile settings live beside the profile under `<profileDir>/<name>/agent.yaml`.
 - Optional profile-specific skills live under `<profileDir>/<name>/skill/`.
 - Workspace `AGENTS.md` remains supported.
+- Profile loaders normalize CRLF and bare CR line endings to LF in memory for bundled, external, and workspace profiles. The source files remain unchanged.
 - `@agent` selection and `subagent_manage(agent_name=...)` continue to use the same profile catalog.
 - Omitting `agent_name` still creates an ad-hoc sub-agent.
 - External profiles are always available for `@agent` selection, but they are hidden from `subagent_manage(action=list_agents)` unless `agent.yaml` sets `exposeAsSubagent: true`.

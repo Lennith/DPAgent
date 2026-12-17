@@ -6,6 +6,10 @@ shared services, Agent executes turns, Context persists and projects event
 history, LLM adapters translate canonical payloads, tools perform local or MCP
 work, and the Web server/client expose the workflow to users.
 
+Before instructions enter a prompt, [the profile loader](../../src/agents/AgentProfiles.ts)
+normalizes line endings for bundled, external, and workspace profiles.
+See the [profile contract](agent-profile-baseline.md).
+
 Dependency direction flows from orchestration to domain services, and from
 provider adapters to shared protocol helpers. Provider-specific code must not
 reinterpret context reduction policy. UI code consumes shared server DTOs where

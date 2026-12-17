@@ -319,6 +319,10 @@ function firstEffectiveLine(content: string): string {
   return '';
 }
 
+function normalizeAgentProfileContent(content: string): string {
+  return content.replace(/\r\n?/g, '\n');
+}
+
 function normalizeAgentName(name: string): string {
   return name.trim().toLowerCase();
 }
@@ -354,7 +358,7 @@ function scanAgentProfiles(agentsDir: string, source: Exclude<AgentProfileSource
     }
     let content = '';
     try {
-      content = fs.readFileSync(profilePath, 'utf-8');
+      content = normalizeAgentProfileContent(fs.readFileSync(profilePath, 'utf-8'));
     } catch {
       continue;
     }
@@ -426,7 +430,7 @@ export function loadWorkspaceAgentProfile(workspaceDir: string): AgentProfile | 
   }
   let content = '';
   try {
-    content = fs.readFileSync(filePath, 'utf-8');
+    content = normalizeAgentProfileContent(fs.readFileSync(filePath, 'utf-8'));
   } catch {
     return null;
   }
