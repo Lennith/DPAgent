@@ -1,4 +1,5 @@
 import * as assert from 'node:assert/strict';
+import * as path from 'node:path';
 import { ConfigManager, type MCPRuntimeConfig } from '../../src/config/ConfigManager.js';
 import {
   buildMcpStatusResponse,
@@ -62,7 +63,7 @@ function testReadableDirsIncludeConfiguredAndSessionDroppedFiles(): void {
   assert.deepEqual(resolveDPAgentExtraReadableDirs(cfg), ['D:\\skills', 'D:\\agents']);
   assert.deepEqual(
     resolveDPAgentExtraReadableDirs(cfg, { scope: 'session', namespace: 'sess:bad/path' }),
-    ['D:\\skills', 'D:\\agents', 'D:\\runtime\\dropped-files\\sess_bad_path']
+    ['D:\\skills', 'D:\\agents', path.join('D:\\runtime', 'dropped-files', 'sess_bad_path')]
   );
 }
 

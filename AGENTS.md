@@ -6,7 +6,7 @@ This repository is the DPAgent Node.js runtime. It contains the local agent runt
 `doc/` is the single current documentation baseline:
 
 - `doc/prd/product-baseline.md`: product goals, users, scenarios, non-goals, release constraints.
-- `doc/spec/architecture-baseline.md`: overall architecture and natural-language module specifications.
+- [Architecture baseline](doc/spec/architecture-baseline.md): overall architecture and natural-language module specifications.
 - `doc/playbook/development-playbook.md`: development, refactor, test, GitHub release, and publish playbooks.
 
 Product intent lives under `doc/prd/`; user-facing usage lives under `doc/guide/`; feature behavior lives under `doc/design/`; technical specs and protocols live under `doc/spec/`; source ownership lives under `doc/code/`; release and operations docs live under `doc/playbook/`. Historical notes, if retained, live under `doc/history/`. Do not add or reference a legacy `docs/` documentation tree.

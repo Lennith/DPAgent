@@ -1,3 +1,4 @@
+import { createWebServerTestConfig } from './web-server-test-config.js';
 import * as assert from 'node:assert/strict';
 import { WebSocket } from 'ws';
 import {
@@ -115,7 +116,8 @@ function createHarness(): {
         status: 'ok',
       };
     },
-    getConfig: () => ({
+    getConfig: () => createWebServerTestConfig({
+      api: { model: 'MiniMax-M2.5' },
       agent: {
         workspaceDir,
       },
@@ -228,6 +230,7 @@ async function testSessionRouteHonorsPreserveAgentProfileRefsQuery(): Promise<vo
   assert.deepEqual(defaultRes.payload, {
     id: 'sess-1',
     name: 'sess-1',
+    arena: null,
     workspaceDir: harness.workspaceDir,
     toolsetName: 'full-access',
     createdAt: undefined,
@@ -326,6 +329,7 @@ async function testSessionRouteFallsBackToRuntimeStateAndSanitizesArtifact(): Pr
   assert.deepEqual(res.payload, {
     id: 'sess-runtime',
     name: 'sess-runtime',
+    arena: null,
     workspaceDir: harness.workspaceDir,
     toolsetName: 'full-access',
     createdAt: '2026-04-12T00:10:00.000Z',

@@ -76,7 +76,7 @@ export function LocalFilePickerModal({
       .catch((nextError) => {
         setError(nextError instanceof Error ? nextError.message : String(nextError));
       });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Initialize the directory only when the picker opens.
   }, [isOpen]);
 
   const openDirectory = async (path: string): Promise<void> => {

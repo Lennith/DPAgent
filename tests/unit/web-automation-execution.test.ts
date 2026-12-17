@@ -513,7 +513,38 @@ async function testSystemTaskWritesRunReport(): Promise<void> {
   }
 }
 
+async function testMetadataFailureSurvivesFinalization(): Promise<void> {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'automation-meta-error-'));
+  try {
+    const store = new AutomationStore(dir);
+    const job = store.createJob({
+      name: 'Metadata failure',
+      prompt: 'Check status',
+      workspaceDir: dir,
+      skills: [],
+      schedule: normalizeAutomationSchedule({ frequency: 'interval', intervalSeconds: 60 }),
+      timezone: 'UTC',
+      enabled: true,
+    });
+    const service = new AutomationExecutionService({
+      store,
+      ensureSessionRuntime: async () => { throw new Error('unexpected runtime startup'); },
+      cleanupSessionRuntime: async () => undefined,
+      updateContextNamespaceMetaSafe: () => { throw new Error('metadata unavailable'); },
+      getDefaultWorkspaceDir: () => dir,
+      getContextMessages: () => [],
+      mutateWorkspaceMemory: async () => ({ entry: { id: 'memory-1' } }),
+      logger: { warn: () => undefined },
+    });
+    await assert.rejects(service.executeJob(job, '2026-04-19T04:00:00.000Z'), /metadata unavailable/);
+    assert.equal(store.listRuns(job.id)[0]?.status, 'failed');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 async function runAll(): Promise<void> {
+  await testMetadataFailureSurvivesFinalization();
   await testAutomationExecutionInjectsTemplateAndPersistsMemory();
   await testSessionOwnedScheduledTaskRunsInIsolatedAutomationSession();
   await testExecutionSuccessNotDowngradedByMemoryFailure();

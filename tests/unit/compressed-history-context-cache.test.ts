@@ -88,7 +88,7 @@ function createAgent(
 ): DPAgent {
   const agent = new DPAgent({
     allowMissingApiKeyAtBoot: true,
-    configPath: path.join(process.cwd(), 'config.example.yaml'),
+    configPath: path.join(process.cwd(), 'tests', 'fixtures', 'scripted-llm.yaml'),
     workspaceDir: harness.workspaceDir,
     runtimeDataDir: harness.runtimeDir,
     contextDir: harness.contextDir,

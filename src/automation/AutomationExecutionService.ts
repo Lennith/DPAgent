@@ -130,6 +130,7 @@ export class AutomationExecutionService {
       return runningRecord;
     }
     const runId = runningRecord.id;
+    let finalRecord: AutomationRunRecord;
     let sessionId = runningRecord.sessionId;
     const agentRuntime = job.systemTask
       ? undefined
@@ -252,7 +253,7 @@ export class AutomationExecutionService {
         );
       }
     } finally {
-      const finalRecord = this.store.updateRun(job.id, runId, {
+      finalRecord = this.store.updateRun(job.id, runId, {
         sessionId,
         status,
         completedAt,
@@ -294,9 +295,8 @@ export class AutomationExecutionService {
           this.logger.warn(`[Automation] session runtime cleanup failed: ${String(cleanupError)}`);
         }
       }
-
-      return finalRecord;
     }
+    return finalRecord;
   }
 
   private resolveClaimedRunRecord(input: {

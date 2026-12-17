@@ -6,6 +6,10 @@ shared services, Agent executes turns, Context persists and projects event
 history, LLM adapters translate canonical payloads, tools perform local or MCP
 work, and the Web server/client expose the workflow to users.
 
+Before instructions enter a prompt, [the profile loader](../../src/agents/AgentProfiles.ts)
+normalizes line endings for bundled, external, and workspace profiles.
+See the [profile contract](agent-profile-baseline.md).
+
 Dependency direction flows from orchestration to domain services, and from
 provider adapters to shared protocol helpers. Provider-specific code must not
 reinterpret context reduction policy. UI code consumes shared server DTOs where
@@ -186,6 +190,12 @@ uses the selected agent's profile, tool, model, and skill rules. If the selected
 external agent no longer exists at execution time, the run falls back to the
 default agent and persists a fallback diagnostic. Automation runs are
 backend-owned and do not require a browser connection.
+
+The execution service updates the run record and job timestamp during
+finalization. For prompt jobs with a session, it also synchronizes completion
+memory and attempts session runtime cleanup. Cleanup errors are logged. The
+run record is returned after finalization, so an exception raised while
+recording failure metadata can still reach the caller.
 
 ## Skill Runtime
 Skills are markdown-based domain extensions. SkillLoader discovers and catalogs

@@ -23,6 +23,7 @@ function createTempDirs(): {
 async function testSkillBootstrapDoesNotRequireLiveApiKey(): Promise<void> {
   const dirs = createTempDirs();
   const agent = createAgent({
+    configPath: path.join(process.cwd(), 'tests', 'fixtures', 'scripted-llm.yaml'),
     allowMissingApiKeyAtBoot: true,
     workspaceDir: dirs.workspaceDir,
     runtimeDataDir: dirs.runtimeDir,

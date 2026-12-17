@@ -2,17 +2,28 @@ import { createDefaultContextBudgetConfig } from '../../src/runtime/context-wind
 
 export function createWebServerTestConfig(overrides: Record<string, any> = {}): Record<string, any> {
   const contextBudget = createDefaultContextBudgetConfig();
+  const api = {
+    apiKey: 'sk-test',
+    apiBase: 'https://api.example.test',
+    model: 'test-model',
+    provider: 'anthropic',
+    maxOutputTokens: 1024,
+    ...overrides.api,
+  };
   const base = {
-    api: {
-      apiKey: 'sk-test',
-      apiBase: 'https://api.example.test',
-      model: 'test-model',
-      provider: 'anthropic',
-      maxOutputTokens: 1024,
-    },
+    api,
     llmProfiles: {
       defaultProfileId: 'default',
-      profiles: [],
+      profiles: [{
+        id: 'default',
+        name: 'Web test profile',
+        provider: api.provider,
+        apiBase: api.apiBase,
+        apiKey: api.apiKey,
+        defaultModel: api.model,
+        maxOutputTokens: api.maxOutputTokens,
+        enabled: true,
+      }],
     },
     agent: {
       maxSteps: 100,

@@ -11,11 +11,17 @@ DPAgent uses GitHub flow for public collaboration.
 ## Common Checks
 
 ```bash
-npm install
+npm ci
+npm run lint
 npm run build
 npm run build:web
 npm test
 ```
+
+Lint checks TypeScript and TSX sources with ESLint 10. For development use
+Node 20.19.x or later in the 20.x line, Node 22.13+ in the 22.x line, or Node 24+.
+Tests with scripted model clients use
+`tests/fixtures/scripted-llm.yaml` and need no provider credentials.
 
 For narrow changes, run the closest package script, for example:
 

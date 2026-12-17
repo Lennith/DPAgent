@@ -13,7 +13,7 @@ function writeSkill(dir: string, name: string, description: string): void {
       `name: "${name}"`,
       `description: "${description}"`,
       'metadata:',
-      '  platforms: ["windows"]',
+      `  platforms: ["${process.platform}"]`,
       '---',
       '',
       `${description} body`,

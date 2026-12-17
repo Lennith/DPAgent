@@ -110,7 +110,6 @@ function loadHookModule(
   }
 
   try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const mod = requireFromPath(resolved);
     const handler: unknown =
       mod && typeof mod === 'object' && 'default' in (mod as Record<string, unknown>)

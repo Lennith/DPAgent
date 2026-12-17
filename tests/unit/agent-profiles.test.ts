@@ -33,7 +33,7 @@ function cleanup(target: string): void {
 function testScanGlobalProfilesAndDuplicateOverride(): void {
   const root = createTempDir('agent-profiles-global-');
   try {
-    writeFile(path.join(root, 'Coder', 'AGENTS.md'), '# Coder\nFocus on coding');
+    writeFile(path.join(root, 'Coder', 'AGENTS.md'), '# Coder\r\nFocus on coding\r');
     writeFile(path.join(root, 'Reviewer', 'AGENTS.md'), 'Review for risk');
     writeFile(path.join(root, 'NoProfile', 'README.md'), 'ignored');
 
@@ -45,6 +45,7 @@ function testScanGlobalProfilesAndDuplicateOverride(): void {
     const coder = result.profiles.find((item) => item.normalizedName === 'coder');
     assert.ok(coder);
     assert.equal(coder?.description, 'Coder');
+    assert.equal(coder?.content, '# Coder\nFocus on coding\n');
     assert.equal(result.duplicateOverrides.length, 0);
   } finally {
     cleanup(root);
@@ -161,11 +162,12 @@ function testRepositoryAgentProfilesAreNativeAndBounded(): void {
 function testWorkspaceProfileLoad(): void {
   const root = createTempDir('agent-profiles-workspace-');
   try {
-    writeFile(path.join(root, 'AGENTS.md'), '# Workspace Agent\nUse local repo rules');
+    writeFile(path.join(root, 'AGENTS.md'), '# Workspace Agent\r\nUse local repo rules');
     const profile = loadWorkspaceAgentProfile(root);
     assert.ok(profile);
     assert.equal(profile?.source, 'workspace');
     assert.equal(profile?.description, 'Workspace Agent');
+    assert.equal(profile?.content, '# Workspace Agent\nUse local repo rules');
   } finally {
     cleanup(root);
   }
