@@ -171,7 +171,7 @@ async function runCase(): Promise<void> {
       finalOutput: ['1. `npm run build:web`', '2. `npm test`', '3. Publish only after checks pass'].join('\n'),
       globalSkillsDir: path.join(harness.tempDir, 'global-skills'),
       toolsetName: 'full-access',
-      platform: 'win32',
+      platform: process.platform,
     });
     assert.equal(autoObservedDraft, null);
     const repeatedDraft = agent.getSkillWriteStore().observeSuccessfulTurn({
@@ -181,7 +181,7 @@ async function runCase(): Promise<void> {
       finalOutput: ['1. `npm run build:web`', '2. `npm test`', '3. Publish only after checks pass'].join('\n'),
       globalSkillsDir: path.join(harness.tempDir, 'global-skills'),
       toolsetName: 'full-access',
-      platform: 'win32',
+      platform: process.platform,
     });
     assert.ok(repeatedDraft);
     agent.reloadSkills();
